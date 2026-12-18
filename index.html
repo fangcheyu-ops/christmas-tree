@@ -5,19 +5,135 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#030816">
-  <meta name="description" content="3D 圣诞树 · 极简冬夜奇境：手指旋转 360° 欣赏圣诞树、握拳切换 5 种主题、默认圣诞背景音乐。">
+  <meta name="description" content="3D 圣诞树 · 冬夜奇境：火漆圣诞贺卡、360° 手势旋转、握拳切换 5 种主题。">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <title>3D 圣诞树 · 冬夜奇境</title>
-  <script type="module" crossorigin src="./assets/index-B02YLxQj.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DIgOfRN6.css">
+  <script type="module" crossorigin src="./assets/index-C-vk4KPh.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DcpwSZQC.css">
 </head>
-<body>
+<body class="letter-open">
   <main id="app" aria-label="3D 圣诞树互动场景">
     <audio id="bgm" src="./audio/bgm.mp3" autoplay loop preload="auto" playsinline webkit-playsinline></audio>
     <div id="canvas-host"></div>
 
     <!-- 轻提示 -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- 首屏：火漆信封 + 空白圣诞贺卡 -->
+    <section id="letter-overlay" class="letter-overlay" role="dialog" aria-modal="true" aria-labelledby="letter-heading">
+      <canvas id="letter-fx" class="letter-fx" aria-hidden="true"></canvas>
+      <div class="letter-ambient-veil" aria-hidden="true"></div>
+      <div class="letter-halo" aria-hidden="true"><i class="halo-rays"></i><i class="halo-glow"></i></div>
+      <div id="envelope-sparks" class="envelope-sparks" aria-hidden="true"></div>
+      <header class="letter-intro" aria-hidden="true">
+        <p class="letter-intro-kicker">MERRY CHRISTMAS · 2026</p>
+        <p class="letter-intro-title"><span>圣</span><span>诞</span><span>快</span><span>乐</span></p>
+        <div class="letter-intro-rule"><i></i><b>✦ ♥ ✦</b><i></i></div>
+      </header>
+      <div class="letter-stage">
+        <div id="letter-envelope" class="letter-envelope" role="button" tabindex="0" aria-label="轻触火漆印，拆开圣诞贺卡">
+          <div class="envelope-shadow" aria-hidden="true"></div>
+          <div class="envelope-back"></div>
+          <div class="envelope-paper-peek">
+            <span class="peek-ornament">✦</span>
+            <span>MERRY CHRISTMAS · MMXXVI</span>
+            <span class="peek-ornament">✦</span>
+          </div>
+          <div class="envelope-pocket" aria-hidden="true"></div>
+          <div class="envelope-flap">
+            <div class="flap-inner" aria-hidden="true"></div>
+            <div class="flap-v-shape"></div>
+            <div class="flap-gold-line"></div>
+            <div class="envelope-flap-meta">
+              <p class="envelope-postmark">90°N · 北极星邮局典藏特递 · DEC 25</p>
+            </div>
+          </div>
+          <div class="envelope-front">
+            <div class="envelope-sheen" aria-hidden="true"></div>
+            <div class="envelope-inner-border"></div>
+            <div class="envelope-corner tl" aria-hidden="true"></div>
+            <div class="envelope-corner tr" aria-hidden="true"></div>
+            <div class="envelope-corner bl" aria-hidden="true"></div>
+            <div class="envelope-corner br" aria-hidden="true"></div>
+            <div class="envelope-stamp-wrap" aria-hidden="true">
+              <div class="envelope-stamp-art">
+                <svg viewBox="0 0 60 72">
+                  <defs>
+                    <linearGradient id="stampSky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#0d2a4a"/>
+                      <stop offset="1" stop-color="#1c5a6e"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="0" y="0" width="60" height="72" fill="url(#stampSky)"/>
+                  <path d="M0 30 C12 18 22 34 32 22 C42 12 50 26 60 18 L60 0 L0 0Z" fill="#5ef0c0" opacity="0.28"/>
+                  <circle cx="46" cy="14" r="5" fill="#fff3d0"/>
+                  <path d="M30 14 L40 32 H35 L44 46 H37 L48 60 H12 L23 46 H16 L25 32 H20Z" fill="#2f8a5a"/>
+                  <rect x="27.5" y="60" width="5" height="6" fill="#6b4226"/>
+                  <path d="M30 9 l1.6 3.4 3.7.4-2.8 2.5.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.8-2.5 3.7-.4Z" fill="#ffd77e"/>
+                  <circle cx="24" cy="40" r="1.6" fill="#ff5468"/><circle cx="36" cy="50" r="1.6" fill="#ffd77e"/><circle cx="28" cy="54" r="1.6" fill="#7fd8ff"/>
+                  <path d="M0 66 C14 60 24 70 36 64 C46 60 54 66 60 63 V72 H0Z" fill="#eaf4ff"/>
+                  <text x="30" y="70.4" text-anchor="middle" font-size="4.4" fill="#2a3a52" font-family="serif" letter-spacing="0.6">NOËL 2026</text>
+                </svg>
+              </div>
+              <svg class="envelope-cancel" viewBox="0 0 90 46" aria-hidden="true">
+                <circle cx="23" cy="23" r="19" fill="none" stroke="rgba(246,224,180,0.55)" stroke-width="1.2"/>
+                <circle cx="23" cy="23" r="14.5" fill="none" stroke="rgba(246,224,180,0.4)" stroke-width="0.8"/>
+                <text x="23" y="21" text-anchor="middle" font-size="5" fill="rgba(246,224,180,0.7)" font-family="serif">NORTH POLE</text>
+                <text x="23" y="28" text-anchor="middle" font-size="4.4" fill="rgba(246,224,180,0.7)" font-family="serif">25 · XII</text>
+                <path d="M44 12 q8 -5 16 0 t16 0 t14 0 M44 23 q8 -5 16 0 t16 0 t14 0 M44 34 q8 -5 16 0 t16 0 t14 0" fill="none" stroke="rgba(246,224,180,0.45)" stroke-width="1.1"/>
+              </svg>
+            </div>
+            <div class="envelope-address">
+              <strong>圣诞快乐</strong>
+              <span>轻触火漆印 · 拆开圣诞贺卡</span>
+            </div>
+          </div>
+          <div class="seal-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="seal-halves" aria-hidden="true"><div class="seal-half left"></div><div class="seal-half right"></div></div>
+          <div class="wax-seal" aria-hidden="true">
+            <svg class="wax-blob" viewBox="0 0 120 120">
+              <defs>
+                <radialGradient id="waxGrad" cx="35%" cy="30%" r="72%">
+                  <stop offset="0%" stop-color="#e04358"/>
+                  <stop offset="52%" stop-color="#961528"/>
+                  <stop offset="100%" stop-color="#4e0814"/>
+                </radialGradient>
+              </defs>
+              <path fill="url(#waxGrad)" d="M60 4C73 4 82 11 91 17C101 24 112 34 114 48C116 61 110 73 105 84C99 96 89 109 75 113C62 117 48 113 36 107C23 101 11 91 7 77C3 63 9 49 14 36C19 23 28 11 41 7C47 5 54 4 60 4Z"/>
+              <circle cx="60" cy="60" r="42" fill="none" stroke="rgba(246,218,158,0.58)" stroke-width="1.5"/>
+              <circle cx="60" cy="60" r="37" fill="none" stroke="rgba(68,8,16,0.55)" stroke-width="1.6"/>
+              <path d="M60 88 C38 73 30 62 30 49 C30 39.5 37.5 33 46 33 C52.5 33 57 36.5 60 42 C63 36.5 67.5 33 74 33 C82.5 33 90 39.5 90 49 C90 62 82 73 60 88Z" fill="#fae2ad"/>
+              <path d="M60 88 C38 73 30 62 30 49 C30 39.5 37.5 33 46 33 C52.5 33 57 36.5 60 42 C63 36.5 67.5 33 74 33 C82.5 33 90 39.5 90 49 C90 62 82 73 60 88Z" fill="#fff6de" opacity="0.9" transform="translate(60 60) scale(0.6) translate(-60 -58)"/>
+              <path d="M44 46 C46 41 50 39 54 40" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+            </svg>
+          </div>
+        </div>
+
+        <article id="letter-card" class="letter-card" aria-hidden="true">
+          <div class="letter-frame">
+            <svg class="letter-corner-svg tl" viewBox="0 0 36 36" aria-hidden="true"><path d="M2 34V6a4 4 0 0 1 4-4h28M2 14h10V2M12 12l7 7"/></svg>
+            <svg class="letter-corner-svg tr" viewBox="0 0 36 36" aria-hidden="true"><path d="M2 34V6a4 4 0 0 1 4-4h28M2 14h10V2M12 12l7 7"/></svg>
+            <svg class="letter-corner-svg bl" viewBox="0 0 36 36" aria-hidden="true"><path d="M2 34V6a4 4 0 0 1 4-4h28M2 14h10V2M12 12l7 7"/></svg>
+            <svg class="letter-corner-svg br" viewBox="0 0 36 36" aria-hidden="true"><path d="M2 34V6a4 4 0 0 1 4-4h28M2 14h10V2M12 12l7 7"/></svg>
+            <div class="letter-crest" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+            <p class="letter-kicker">MERRY CHRISTMAS · 2026</p>
+            <h2 id="letter-heading">圣诞快乐</h2>
+            <svg class="letter-flourish" viewBox="0 0 240 18" aria-hidden="true"><path d="M6 11 C46 2 78 16 120 9 S196 2 234 10"/><path d="M112 9 l8 -6 l8 6 l-8 6 Z"/></svg>
+
+            <!-- 空白贺卡正文区：后续可直接在此处添加称呼、祝福段落与落款 -->
+            <div class="letter-body is-blank"></div>
+
+            <div class="letter-actions">
+              <button id="letter-enter" class="letter-enter" type="button">
+                <span>进入圣诞树</span>
+                <b aria-hidden="true">✦</b>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="letter-hint" aria-hidden="true"><i></i>轻触火漆印 · 拆开圣诞贺卡<i></i></p>
+    </section>
 
     <!-- 摄像头手势浮动小窗（桌面左上角窄卡 / 手机贴顶超薄条，不遮挡圣诞树） -->
     <aside id="gesture-panel" class="gesture-panel" aria-label="摄像头手势控制">
@@ -40,6 +156,15 @@
         </ul>
       </div>
     </aside>
+
+    <!-- 右下角极简 Apple 3D 液态玻璃「贺卡」回看按钮 -->
+    <button id="btn-reopen-card" class="reopen-card-btn" type="button" aria-label="重新打开圣诞贺卡">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+        <path d="M3.5 7l8.5 6 8.5-6"/>
+      </svg>
+      <span>贺卡</span>
+    </button>
   </main>
 
 </body>
