@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#030816">
+  <meta name="description" content="3D 圣诞树 · 极简冬夜奇境：手指旋转 360° 欣赏圣诞树、握拳切换 5 种主题、默认圣诞背景音乐。">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <title>3D 圣诞树 · 冬夜奇境</title>
+  <script type="module" crossorigin src="./assets/index-D71H-aiK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DIgOfRN6.css">
+</head>
+<body>
+  <main id="app" aria-label="3D 圣诞树互动场景">
+    <audio id="bgm" src="./audio/bgm.mp3" autoplay loop preload="auto" playsinline webkit-playsinline></audio>
+    <div id="canvas-host"></div>
+
+    <!-- 轻提示 -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- 摄像头手势浮动小窗（桌面左上角窄卡 / 手机贴顶超薄条，不遮挡圣诞树） -->
+    <aside id="gesture-panel" class="gesture-panel" aria-label="摄像头手势控制">
+      <div class="gesture-canvas-wrap">
+        <canvas id="hand-canvas" width="240" height="150"></canvas>
+        <span id="gesture-badge" class="gesture-badge">等待手势</span>
+      </div>
+      <div class="gesture-body">
+        <div class="gesture-head">
+          <span id="gesture-status" class="gesture-status" data-state="off">手势控制</span>
+          <div class="gesture-head-actions">
+            <button id="gesture-mode" type="button" class="mini-btn">画面</button>
+            <button id="gesture-close" type="button" class="mini-btn" aria-label="关闭手势">✕</button>
+          </div>
+        </div>
+        <p id="gesture-msg" class="gesture-msg">张开手掌：360° 旋转 · 握拳：切换主题</p>
+        <ul class="gesture-legend">
+          <li><b>张开手掌</b><span>360° 旋转</span></li>
+          <li><b>握拳</b><span>切换主题</span></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+</body>
+</html>
