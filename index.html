@@ -8,8 +8,23 @@
   <meta name="description" content="3D 圣诞树 · 冬夜奇境：火漆圣诞贺卡、360° 手势旋转、握拳切换 5 种主题。">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <title>3D 圣诞树 · 冬夜奇境</title>
-  <script type="module" crossorigin src="./assets/index-BD-zjFym.js"></script>
+  <script>
+    (function () {
+      var host = location.hostname;
+      var isLocal = host === 'localhost' || host === '127.0.0.1' || /^192\.168\./.test(host);
+      var v = new URLSearchParams(location.search).get('v');
+      if (!isLocal && v !== '5') {
+        window.__ACCESS_DENIED__ = true;
+        document.documentElement.innerHTML =
+          '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>链接已失效</title>' +
+          '<style>html,body{margin:0;height:100%;background:#050a14;color:rgba(255,255,255,.72);display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:15px;letter-spacing:.06em;}</style>  <script type="module" crossorigin src="./assets/index-By37TghD.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BQV3LBdN.css">
+</head>' +
+          '<body><div>该链接已失效</div></body>';
+        if (window.stop) window.stop();
+      }
+    })();
+  </script>
 </head>
 <body class="letter-open">
   <main id="app" aria-label="3D 圣诞树互动场景">
